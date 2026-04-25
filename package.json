@@ -1,0 +1,17 @@
+{
+  "name": "play2048-clone",
+  "private": true,
+  "version": "1.0.0",
+  "description": "2048 clone with server-side leaderboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "pg": "^8.16.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
+

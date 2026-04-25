@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#faf8ef" />
+    <title>2048</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="page" id="app">
+      <header class="top">
+        <div class="brand">
+          <h1 class="title">2048</h1>
+          <div class="scoreboard">
+            <div class="scorebox">
+              <div class="scorebox__label">SCORE</div>
+              <div class="scorebox__value" id="score">0</div>
+            </div>
+            <div class="scorebox">
+              <div class="scorebox__label">BEST</div>
+              <div class="scorebox__value" id="best">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="above-board">
+          <div class="subtitle">
+            Join the numbers and get to the <strong>2048 tile!</strong>
+          </div>
+          <button class="btn" id="newGame" type="button">New Game</button>
+        </div>
+      </header>
+
+      <section class="game">
+        <div class="board-wrap">
+          <div class="message" id="message" aria-live="polite" aria-atomic="true" hidden>
+            <div class="message__card">
+              <div class="message__title" id="messageTitle">Game over!</div>
+              <div class="leaderboard" id="leaderboard">
+                <div class="leaderboard__row">
+                  <div class="leaderboard__label">Name</div>
+                  <input class="leaderboard__input" id="playerName" type="text" maxlength="24" placeholder="your name" />
+                  <button class="btn btn--primary" id="submitScore" type="button">Submit</button>
+                </div>
+                <div class="leaderboard__hint" id="leaderboardHint">
+                  Ranking works when you run the local server.
+                </div>
+                <ol class="leaderboard__list" id="leaderboardList" aria-label="Leaderboard"></ol>
+              </div>
+              <div class="message__actions">
+                <button class="btn" id="keepPlaying" type="button">Keep going</button>
+                <button class="btn btn--primary" id="tryAgain" type="button">Try again</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="board" id="board" role="application" aria-label="2048 game board">
+            <div class="grid" aria-hidden="true">
+              <div class="grid__row">
+                <div class="grid__cell"></div><div class="grid__cell"></div><div class="grid__cell"></div><div class="grid__cell"></div>
+              </div>
+              <div class="grid__row">
+                <div class="grid__cell"></div><div class="grid__cell"></div><div class="grid__cell"></div><div class="grid__cell"></div>
+              </div>
+              <div class="grid__row">
+                <div class="grid__cell"></div><div class="grid__cell"></div><div class="grid__cell"></div><div class="grid__cell"></div>
+              </div>
+              <div class="grid__row">
+                <div class="grid__cell"></div><div class="grid__cell"></div><div class="grid__cell"></div><div class="grid__cell"></div>
+              </div>
+            </div>
+            <div class="tiles" id="tiles"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="below">
+        <p class="hint">
+          <strong>HOW TO PLAY:</strong> Use your arrow keys (or swipe) to move the tiles. Tiles with the same number
+          merge into one when they touch. Add them up to reach <strong>2048</strong>!
+        </p>
+        <p class="foot">
+          This is a local remake of the classic 2048.
+        </p>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
